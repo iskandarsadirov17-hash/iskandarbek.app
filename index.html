@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISKANDAR APP — Advanced Student Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <!-- ================= AUTHENTICATION SCREEN ================= -->
+  <div id="auth-screen" class="auth-wrapper">
+    <div class="auth-container">
+      <div class="auth-brand-panel">
+        <div class="brand-badge">
+          <div class="brand-logo"><i class="fa-solid fa-graduation-cap"></i></div>
+          <span>ISKANDAR APP</span>
+        </div>
+        <h1>Master English with Uzbekistan’s Next-Gen EdTech Platform</h1>
+        <p>Track attendance, submit homework, practice IELTS speaking, chat with your AI Teacher, and climb the student leaderboard.</p>
+        
+        <div class="auth-features">
+          <div class="auth-feat-item">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Interactive IELTS & General English Courses</span>
+          </div>
+          <div class="auth-feat-item">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Real-time XP, Streaks & Reward Shop</span>
+          </div>
+          <div class="auth-feat-item">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Smart AI Tutor & Speaking Studio</span>
+          </div>
+        </div>
+
+        <div class="demo-credentials-box">
+          <h4><i class="fa-solid fa-key"></i> Instant Demo Student Accounts</h4>
+          <p class="demo-note">Client-side localStorage demo mode (not production auth).</p>
+          <div class="demo-accounts-grid">
+            <button type="button" class="demo-acc-btn" onclick="fillDemoLogin('ID-202601', 'student123')">
+              <strong>Jasur Karimov</strong>
+              <span>ID-202601 • Intermediate</span>
+            </button>
+            <button type="button" class="demo-acc-btn" onclick="fillDemoLogin('+998901234567', 'ielts2026')">
+              <strong>Madina Aliyeva</strong>
+              <span>+998901234567 • IELTS Prep</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-form-panel">
+        <!-- LOGIN FORM -->
+        <form id="login-form" class="auth-form active">
+          <h2>Student Portal Login</h2>
+          <p class="auth-sub">Enter your Student ID or phone number to access your dashboard.</p>
+          
+          <div class="form-group">
+            <label>Student ID or Phone Number</label>
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-id-card"></i>
+              <input type="text" id="login-identifier" placeholder="e.g. ID-202601 or +998901234567" value="ID-202601" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Password</label>
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="login-password" placeholder="••••••••" value="student123" required />
+              <button type="button" class="toggle-pass-btn" onclick="togglePasswordVisibility('login-password', this)">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-row-between">
+            <label class="checkbox-label">
+              <input type="checkbox" id="remember-me" checked />
+              <span>Remember me</span>
+            </label>
+            <a href="#" class="text-link" onclick="switchAuthTab('forgot'); return false;">Forgot password?</a>
+          </div>
+
+          <div id="login-error" class="form-error hidden"></div>
+
+          <button type="submit" class="btn btn-primary btn-block">
+            <span>Sign In to Student Portal</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+
+          <p class="auth-switch-text">
+            New student at Iskandar Academy? <a href="#" onclick="switchAuthTab('register'); return false;">Create Student Account</a>
+          </p>
+        </form>
+
+        <!-- REGISTER FORM -->
+        <form id="register-form" class="auth-form">
+          <h2>Student Registration</h2>
+          <p class="auth-sub">Register a new demo student profile stored in your browser.</p>
+
+          <div class="form-group">
+            <label>Full Name</label>
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-user"></i>
+              <input type="text" id="reg-name" placeholder="e.g. Sardor Rahimov" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Phone Number</label>
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-phone"></i>
+              <input type="text" id="reg-phone" placeholder="+998 90 123 45 67" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Target English Level</label>
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-layer-group"></i>
+              <select id="reg-level">
+                <option value="Beginner">Beginner (A1)</option>
+                <option value="Elementary">Elementary (A2)</option>
+                <option value="Pre-Intermediate">Pre-Intermediate (B1)</option>
+                <option value="Intermediate" selected>Intermediate (B1+)</option>
+                <option value="Upper-Intermediate">Upper-Intermediate (B2)</option>
+                <option value="IELTS Preparation">IELTS Preparation (C1)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Create Password</label>
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="reg-password" placeholder="Min 6 characters" required />
+              <button type="button" class="toggle-pass-btn" onclick="togglePasswordVisibility('reg-password', this)">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Create Account & Enter</button>
+          <p class="auth-switch-text">
+            Already have a Student ID? <a href="#" onclick="switchAuthTab('login'); return false;">Back to Login</a>
+          </p>
+        </form>
+
+        <!-- FORGOT PASSWORD FORM -->
+        <form id="forgot-form" class="auth-form">
+          <h2>Reset Password</h2>
+          <p class="auth-sub">Enter your Student ID or registered Uzbek phone number to receive a simulated SMS code.</p>
+          <div class="form-group">
+            <label>Student ID or Phone</label>
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-mobile-screen"></i>
+              <input type="text" id="forgot-input" placeholder="+998 90 123 45 67" required />
+            </div>
+          </div>
+          <div id="forgot-msg" class="form-success hidden"></div>
+          <button type="submit" class="btn btn-primary btn-block">Send Recovery SMS</button>
+          <p class="auth-switch-text">
+            Remembered your password? <a href="#" onclick="switchAuthTab('login'); return false;">Back to Login</a>
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN APPLICATION SHELL ================= -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- SIDEBAR OVERLAY (MOBILE) -->
+    <div id="sidebar-overlay" class="sidebar-overlay" onclick="toggleSidebar(false)"></div>
+
+    <!-- SIDEBAR NAVIGATION -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand" onclick="navigateTo('dashboard')">
+          <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div>
+            <span class="brand-title">ISKANDAR</span>
+            <span class="brand-tag">STUDENT APP</span>
+          </div>
+        </div>
+        <button class="sidebar-close-btn" onclick="toggleSidebar(false)"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="sidebar-scroll">
+        <div class="nav-section-label" data-i18n="nav_main">MAIN MENU</div>
+        <nav class="sidebar-nav" id="sidebar-nav">
+          <a href="#" class="nav-item active" data-page="dashboard">
+            <i class="fa-solid fa-grid-2"></i><i class="fa-solid fa-house"></i>
+            <span data-i18n="page_dashboard">Dashboard</span>
+          </a>
+          <a href="#" class="nav-item" data-page="courses">
+            <i class="fa-solid fa-book-open"></i>
+            <span data-i18n="page_courses">My Courses</span>
+          </a>
+          <a href="#" class="nav-item" data-page="videos">
+            <i class="fa-solid fa-circle-play"></i>
+            <span data-i18n="page_videos">Video Lessons</span>
+          </a>
+          <a href="#" class="nav-item" data-page="homework">
+            <i class="fa-solid fa-file-pen"></i>
+            <span data-i18n="page_homework">Homework</span>
+            <span class="nav-badge" id="nav-hw-badge">2</span>
+          </a>
+
+          <div class="nav-section-label" data-i18n="nav_practice">PRACTICE & AI</div>
+          <a href="#" class="nav-item" data-page="speaking">
+            <i class="fa-solid fa-microphone-lines"></i>
+            <span data-i18n="page_speaking">Speaking Practice</span>
+          </a>
+          <a href="#" class="nav-item" data-page="ai-teacher">
+            <i class="fa-solid fa-robot"></i>
+            <span data-i18n="page_ai">AI Teacher</span>
+            <span class="nav-badge badge-gold">AI</span>
+          </a>
+          <a href="#" class="nav-item" data-page="vocabulary">
+            <i class="fa-solid fa-language"></i>
+            <span data-i18n="page_vocab">Vocabulary</span>
+          </a>
+          <a href="#" class="nav-item" data-page="grammar">
+            <i class="fa-solid fa-spell-check"></i>
+            <span data-i18n="page_grammar">Grammar</span>
+          </a>
+          <a href="#" class="nav-item" data-page="tests">
+            <i class="fa-solid fa-clipboard-question"></i>
+            <span data-i18n="page_tests">Tests & Exams</span>
+          </a>
+
+          <div class="nav-section-label" data-i18n="nav_analytics">PROGRESS & COMMUNITY</div>
+          <a href="#" class="nav-item" data-page="attendance">
+            <i class="fa-solid fa-calendar-check"></i>
+            <span data-i18n="page_attendance">Attendance</span>
+          </a>
+          <a href="#" class="nav-item" data-page="progress">
+            <i class="fa-solid fa-chart-line"></i>
+            <span data-i18n="page_progress">Progress</span>
+          </a>
+          <a href="#" class="nav-item" data-page="leaderboard">
+            <i class="fa-solid fa-trophy"></i>
+            <span data-i18n="page_leaderboard">Leaderboard</span>
+          </a>
+          <a href="#" class="nav-item" data-page="rewards">
+            <i class="fa-solid fa-medal"></i>
+            <span data-i18n="page_rewards">Rewards</span>
+          </a>
+          <a href="#" class="nav-item" data-page="shop">
+            <i class="fa-solid fa-store"></i>
+            <span data-i18n="page_shop">Shop</span>
+          </a>
+
+          <div class="nav-section-label" data-i18n="nav_account">ACCOUNT</div>
+          <a href="#" class="nav-item" data-page="notifications">
+            <i class="fa-solid fa-bell"></i>
+            <span data-i18n="page_notifications">Notifications</span>
+            <span class="nav-badge badge-green" id="nav-notif-badge">4</span>
+          </a>
+          <a href="#" class="nav-item" data-page="profile">
+            <i class="fa-solid fa-user-graduate"></i>
+            <span data-i18n="page_profile">Profile</span>
+          </a>
+          <a href="#" class="nav-item" data-page="settings">
+            <i class="fa-solid fa-gear"></i>
+            <span data-i18n="page_settings">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="logout-btn" onclick="logoutUser()">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Log Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT WORKSPACE -->
+    <div class="main-wrapper">
+      <!-- TOP HEADER BAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" onclick="toggleSidebar(true)">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="breadcrumb-title" id="topbar-page-title">Dashboard</div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="stat-pill streak-pill" title="Daily Learning Streak">
+            <i class="fa-solid fa-fire"></i>
+            <span id="header-streak">14</span>d
+          </div>
+          <div class="stat-pill xp-pill" title="Total XP Points">
+            <i class="fa-solid fa-coins"></i>
+            <span id="header-xp">2,450</span> XP
+          </div>
+
+          <select id="header-lang-select" class="lang-select" onchange="changeLanguage(this.value)" aria-label="Language">
+            <option value="en">EN</option>
+            <option value="uz">UZ</option>
+            <option value="ru">RU</option>
+          </select>
+
+          <button class="icon-btn" onclick="toggleTheme()" title="Toggle Theme">
+            <i class="fa-solid fa-moon" id="theme-icon"></i>
+          </button>
+
+          <button class="icon-btn notif-icon-btn" onclick="navigateTo('notifications')" title="Notifications">
+            <i class="fa-solid fa-bell"></i>
+            <span class="notif-dot" id="header-notif-dot"></span>
+          </button>
+
+          <div class="header-profile-chip" onclick="navigateTo('profile')">
+            <img id="header-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=Jasur" alt="Avatar" />
+            <div class="header-user-info">
+              <span class="header-user-name" id="header-user-name">Jasur Karimov</span>
+              <span class="header-user-id" id="header-user-id">ID-202601</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- DYNAMIC PAGE CONTAINER -->
+      <main id="page-container" class="page-container"></main>
+    </div>
+  </div>
+
+  <!-- MODAL FOR COURSE DETAILS / HOMEWORK / ACHIEVEMENTS -->
+  <div id="app-modal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Modal Title</h3>
+        <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
